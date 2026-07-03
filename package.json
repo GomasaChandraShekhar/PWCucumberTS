@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npx cucumber-js",
+    "test": "npx cucumber-js --exit",
     "allure:generate": "npx allure generate allure-results",
     "allure:open": "npx allure open allure-report"
   },
