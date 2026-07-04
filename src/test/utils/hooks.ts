@@ -20,12 +20,7 @@ Before(async function () {
     world.page = await context.newPage();
 });
 
-After(async function (scenario) {
-    // Automatically attach screenshots to Allure Report on failure
-    if (scenario.result?.status === Status.FAILED) {
-        const image = await world.page.screenshot();
-        this.attach(image, "image/png");
-    }
+After(async function () {
     await world.page.close();
     await context.close();
 });
@@ -34,6 +29,10 @@ After(async function (scenario) {
 //     console.log("BeforeStep");
 // });
 
-// AfterStep(async function(){
-//     console.log("AfterStep");
-// });
+AfterStep(async function (scenario) {
+    if (scenario.result?.status === Status.FAILED) {
+        const image = await world.page.screenshot();
+        this.attach(image, "image/png");
+    }
+});
+

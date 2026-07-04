@@ -19,6 +19,8 @@
         "formatOptions": {
             "snippetInterface": "async-await",
             "resultsDir": "allure-results"
-        }
+        },
+        "parallel": 2,
+        "retry": 1
     }
 }

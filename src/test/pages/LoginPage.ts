@@ -18,7 +18,7 @@ export default class LoginPage extends PageObjects {
 
     async signOut() {
         await this.signOutButton.click();
-        
+
     }
 
 }
