@@ -83,6 +83,10 @@ Steps to follow to setup cucumber framework ::
 
 9. run cucumber npx command : npx cucumber-js
 
+10. Copy and paste step definitions from html report to stepDefs.ts file.
+
+
+
 
 
 

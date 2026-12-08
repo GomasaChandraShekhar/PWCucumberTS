@@ -15,9 +15,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
-  },
-  "dependencies": {
+    "@types/node": "^26.6.11",
     "@cucumber/cucumber": "^13.3.0",
     "allure": "^3.14.1",
     "allure-cucumberjs": "^3.10.2",
