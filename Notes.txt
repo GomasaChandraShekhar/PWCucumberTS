@@ -1,0 +1,28 @@
+
+install cucumber :: 
+npm install @cucumber/cucumber
+
+Run Cucumber script :: 
+
+npx cucumber-js
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
