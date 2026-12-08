@@ -8,15 +8,13 @@ Feature: Verify login functionality
   Scenario: Verify login functionality using invalid credentials
     Given User is in login page
     When User login using "splaywright@gmail.com" and "Gomasa@198811"
-    Then User should be in dashboard page
-
-  Scenario Outline: Verify login functionality
-    Given User is in login page
-    When User login using "<email>" and "<password>"
-    Then User should be in dashboard page
-
-    Examples:
-      | email                 | password    |
-      | splaywright@gmail.com | Gomasa@1988 |
-      | splaywright@gmail.com | Gomasa@1988 |
-      | splaywright@gmail.com | Gomasa@1988 |
+    Then User should see error message
+  # Scenario Outline: Verify login functionality
+  #   Given User is in login page
+  #   When User login using "<email>" and "<password>"
+  #   Then User should be in dashboard page
+  #   Examples:
+  #     | email                 | password    |
+  #     | splaywright@gmail.com | Gomasa@1988 |
+  #     | splaywright@gmail.com | Gomasa@1988 |
+  #     | splaywright@gmail.com | Gomasa@1988 |

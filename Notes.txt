@@ -1,10 +1,90 @@
 
-install cucumber :: 
-npm install @cucumber/cucumber
+Cucumber BDD ::  Gherkin keywords 
 
-Run Cucumber script :: 
+feature :: Varify login module.
 
-npx cucumber-js
+scenario :: verify login using valid credentials
+scenario :: verify login using invalid credentials
+
+given - pre condition : the appln is up and ruuning.
+when - action : user enters credentials 
+and - click login button
+then - post condition : user should be in dashboard page
+but - logout button should not be display.
+
+scenarion
+scenario outline
+examples
+background
+
+
+Steps to follow to setup cucumber framework ::
+
+1. Initialise playwright ts project by running "npm init playwright@latest"
+2. Delete tests folder and playwright.config.ts file.
+3. create folder struture as below :
+    src/test
+        features
+        pages
+        steps
+        testdata
+        utils
+
+4. create a cucumber feature file with extention ".feature" in features folder
+    example : client.feature
+
+5. create a feature and scenarios in client.feature file.
+
+6. install cucumber playwright : npm install @cucumber/cucumber
+
+7. create a file with name "cucumber.json" and paste below data
+    {
+    "default": {
+        "paths": [
+            "src/test/features/*.feature"
+        ],
+        "publishQuite": true,
+        "dryRun": false,
+        "require": [
+            "src/test/steps/*.ts",
+            "src/test/utils/*.ts"
+        ],
+        "requireModule": [
+            "ts-node/register"
+        ],
+        "format": [
+            "html:htmlReports/cucumber-report.html",
+            "allure-cucumberjs/reporter"
+        ],
+        "formatOptions": {
+            "snippetInterface": "async-await",
+            "resultsDir": "allure-results"
+        },
+        "parallel": 2,
+        "retry": 1
+    }
+}
+
+8. create a file with name "tsconfig.json" and paste below data
+
+{
+    "compilerOptions": {
+        "typeRoots": [
+            "./node_modules/@types"
+        ],
+        "resolveJsonModule": true,
+        "module": "commonjs",
+        "target": "es6",
+        "allowImportingTsExtensions": true,
+        "declaration": true,
+        "emitDeclarationOnly": true
+    }
+}
+
+9. run cucumber npx command : npx cucumber-js
+
+
+
 
 
 

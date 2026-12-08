@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "installBrowsers": "npx playwright install",
     "test": "npx cucumber-js --exit",
     "allure:generate": "npx allure generate allure-results",
     "allure:open": "npx allure open allure-report"
@@ -13,11 +14,11 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
-    "@types/node": "^25.9.1"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
   },
   "dependencies": {
-    "@cucumber/cucumber": "^13.0.0",
+    "@cucumber/cucumber": "^13.3.0",
     "allure": "^3.14.1",
     "allure-cucumberjs": "^3.10.2",
     "csv-parse": "^7.0.0",

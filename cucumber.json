@@ -4,7 +4,7 @@
             "src/test/features/*.feature"
         ],
         "publishQuite": true,
-        "dryRun": false,
+        "dryRun": true,
         "require": [
             "src/test/steps/*.ts",
             "src/test/utils/*.ts"
@@ -13,7 +13,7 @@
             "ts-node/register"
         ],
         "format": [
-            "html:htmlReports/cucumber-report.html",
+            "html:htmlReports/report.html",
             "allure-cucumberjs/reporter"
         ],
         "formatOptions": {

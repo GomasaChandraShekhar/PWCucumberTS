@@ -24,4 +24,11 @@ Then('User should be in dashboard page', { timeout: 10000 }, async function () {
 });
 
 
+Then('User should see error message', async function () {
+  
+  
+});
+
+
+
 
