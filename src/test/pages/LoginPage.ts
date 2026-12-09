@@ -18,7 +18,26 @@ export default class LoginPage extends PageObjects {
 
     async signOut() {
         await this.signOutButton.click();
+    }
 
+    async verifysignOutButtonVisible() {
+        await expect.soft(this.signOutButton).toBeVisible();
+    }
+
+    async verifyloginButtonVisible() {
+        await expect.soft(this.loginBtn).toBeVisible();
+    }
+
+    async verifyLoginStatus(status: string) {
+        if (status === "valid") {
+                await expect.soft(this.successOrErrorMessage).toBeVisible();
+                await this.verifysignOutButtonVisible();
+        } else if (status === "invalid") {
+                await expect.soft(this.successOrErrorMessage).toBeVisible();
+                await this.verifyloginButtonVisible();
+        } else {
+                console.log("Invalid status provided. Please use 'valid' or 'invalid'.");
+        }
     }
 
 }
